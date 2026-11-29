@@ -1,0 +1,12 @@
+# Bs0 -> e+- mu-+ (lepton-flavour-violating FCNC), both charge combinations
+Alias   Bs_SIGNAL   B_s0
+Alias   Bsbar_SIGNAL    anti-B_s0
+ChargeConj Bs_SIGNAL  Bsbar_SIGNAL
+
+Decay Bs_SIGNAL
+  0.500    e+      mu-         PHSP;
+  0.500    e-      mu+         PHSP;
+Enddecay
+CDecay Bsbar_SIGNAL
+
+End

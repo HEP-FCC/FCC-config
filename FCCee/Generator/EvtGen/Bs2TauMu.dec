@@ -1,0 +1,25 @@
+# Bs0 -> tau+- mu-+ (lepton-flavour-violating FCNC), both charge combinations
+# tau decays to all modes via TAUOLA, settings as in Bs2TauTau.dec
+Alias   Bs_SIGNAL   B_s0
+Alias   Bsbar_SIGNAL    anti-B_s0
+ChargeConj Bs_SIGNAL  Bsbar_SIGNAL
+# Tauola steering options
+Define TauolaCurrentOption 0
+Define TauolaBR1 1.0
+#
+Alias         Mytau+     tau+
+Alias         Mytau-     tau-
+ChargeConj    Mytau+     Mytau-
+#
+Decay Bs_SIGNAL
+  0.500       Mytau+    mu-       PHSP;
+  0.500       Mytau-    mu+       PHSP;
+Enddecay
+CDecay Bsbar_SIGNAL
+#
+Decay Mytau-
+  1.00        TAUOLA 0;
+Enddecay
+CDecay Mytau+
+#
+End
