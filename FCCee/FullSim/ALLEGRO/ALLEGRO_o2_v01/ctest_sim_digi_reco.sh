@@ -101,12 +101,10 @@ REMOTE_BASE_ALLEGRO="https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO
 REMOTE_BASE_IDEA="https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/IDEA"
 
 PREREQS=(
-"${REMOTE_BASE_ALLEGRO}/capacitances_ecalBarrelFCCee_theta.root"
-"${REMOTE_BASE_ALLEGRO}/cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged.root"
-"${REMOTE_BASE_ALLEGRO}/cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged_hcalB_thetaphi.root"
+"${REMOTE_BASE_ALLEGRO}/cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged.root"
 "${REMOTE_BASE_ALLEGRO}/cellNoise_map_endcapTurbine_electronicsNoiseLevel.root"
 "${REMOTE_BASE_ALLEGRO}/cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged_ecalE_ECalEndcapTurbine_hcalB_HCalBarrelReadout_hcalE_HCalEndcapReadout.root"
-"${REMOTE_BASE_ALLEGRO}/elecNoise_ecalBarrelFCCee_theta.root"
+"${REMOTE_BASE_ALLEGRO}/elecNoise_ecalbarrel.root"
 "${REMOTE_BASE_ALLEGRO}/lgbm_calibration-CaloClusters.onnx"
 "${REMOTE_BASE_ALLEGRO}/lgbm_calibration-CaloTopoClusters.onnx"
 "${REMOTE_BASE_ALLEGRO}/neighbours_map_ecalB_thetamodulemerged.root"
