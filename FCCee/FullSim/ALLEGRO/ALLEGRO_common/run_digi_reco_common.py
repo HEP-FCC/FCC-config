@@ -1590,7 +1590,7 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
 
     # - noise tool
     if addNoise:
-        ecalBarrelNoisePath = dataFolder + "elecNoise_ecalBarrelFCCee_theta.root"
+        ecalBarrelNoisePath = dataFolder + "elecNoise_ecalbarrel.root"
         ecalBarrelNoiseRMSHistName = "h_elecNoise_fcc_"
         from Configurables import NoiseCaloCellsFromFileBarrelTool
         ecalBarrelNoiseTool = NoiseCaloCellsFromFileBarrelTool(
@@ -2023,7 +2023,7 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
                           "EMBCaloTopoClusters",
                           0.0,
                           dataFolder + "neighbours_map_ecalB_thetamodulemerged.root",
-                          dataFolder + "cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged.root",
+                          dataFolder + "cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged.root",
                           applyUpDownstreamCorrections,
                           applyMVAClusterEnergyCalibration,
                           addShapeParameters,
@@ -2057,7 +2057,7 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
                               "EMBCaloTopoClustersWithNoise" if filterNoiseThreshold < 0 else "EMBCaloTopoClustersWithNoiseFiltered",
                               0.1,
                               dataFolder + "neighbours_map_ecalB_thetamodulemerged.root",
-                              dataFolder + "cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged.root",
+                              dataFolder + "cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged.root",
                               applyUpDownstreamCorrections,
                               applyMVAClusterEnergyCalibration,
                               addShapeParameters,
