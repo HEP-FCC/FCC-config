@@ -113,6 +113,12 @@ def setupSWClusters(inputCells,
     from Configurables import CaloTowerToolFCCee
     from Configurables import CreateCaloClustersSlidingWindowFCCee
 
+    # Towers: by default the calorimeter grid (pi/320 in theta, 2pi/768 in phi)
+    deltaThetaTower = 4 * 0.009817477 / 4
+    deltaPhiTower = 2 * 2 * pi / 1536.
+    thetaMinTower = 0.0
+    thetaMaxTower = pi
+
     # Clustering parameters - phi-theta window sizes
     if clusterType == "ReducedSize":
         windT = 7; windP = 9
@@ -124,6 +130,15 @@ def setupSWClusters(inputCells,
         posT  = 3; posP  = 5
         dupT  = 3; dupP  = 5
         finT  = 3; finP  = 5
+        # towers = cells of the muon tagger (segmentation of MuonTaggerPhiTheta.xml,
+        # barrel and endcap: phi_bins=704, grid_size_theta=0.0087266,
+        # offset_theta=0.1047277 = centre of the first theta bin).
+        # The tower tool counts the theta towers from thetaMax, so thetaMax
+        # must be a cell edge (pi - thetaMin, as pi/2 is a cell centre)
+        deltaThetaTower = 0.0087266
+        deltaPhiTower = 2 * pi / 704.
+        thetaMinTower = 0.1047277 - deltaThetaTower / 2
+        thetaMaxTower = pi - thetaMinTower
     else:  # default StandardSize
         windT = 9;  windP = 17
         posT  = 5;  posP  = 11
@@ -143,8 +158,8 @@ def setupSWClusters(inputCells,
     # note: caloIDs is optional, needed only when createClusterCellCollection=True to save in metadata the mapping between
     # cell collections and systemID
     towerTool = CaloTowerToolFCCee(outputClusters + "TowerTool",
-                                   deltaThetaTower=4 * 0.009817477 / 4, deltaPhiTower=2 * 2 * pi / 1536.,
-                                   thetaMin=0.0, thetaMax=pi,
+                                   deltaThetaTower=deltaThetaTower, deltaPhiTower=deltaPhiTower,
+                                   thetaMin=thetaMinTower, thetaMax=thetaMaxTower,
                                    phiMin=-pi, phiMax=pi,
                                    cells=cells,
                                    calorimeterIDs=caloIDs,
