@@ -105,6 +105,9 @@ SIM.action.calo = "Geant4ScintillatorCalorimeterAction"
 ## List of patterns matching sensitive detectors of type Calorimeter.
 SIM.action.calorimeterSDTypes = ["calorimeter"]
 
+## Set the drift chamber action
+SIM.action.mapActions["DCH_v2"] = "Geant4TrackerAction"
+
 ## Replace SDAction for SCEPCal subdetector
 SIM.action.mapActions["SCEPCal_MainLayer"] = "SCEPCal_MainSDAction"
 SIM.action.mapActions["SCEPCal_TimingLayer"] = "SCEPCal_TimingSDAction"
@@ -211,6 +214,8 @@ SIM.filter.filters = {
 
 ##  a map between patterns and filter objects, using patterns to attach filters to sensitive detector
 SIM.filter.mapDetFilter = {}
+## Keep all DCH hits
+SIM.filter.mapDetFilter["DCH_v2"] = "edep0"
 
 ##  default filter for tracking sensitive detectors; this is applied if no other filter is used for a tracker
 SIM.filter.tracker = "edep1kev"
