@@ -108,7 +108,8 @@ def setupSWClusters(inputCells,
                     TopAlg,
                     outputSaveClusters,
                     cfg,
-                    clusterType="StandardSize"):
+                    clusterType="StandardSize",
+                    recentrePositionWindow=False):
 
     from Configurables import CaloTowerToolFCCee
     from Configurables import CreateCaloClustersSlidingWindowFCCee
@@ -175,6 +176,7 @@ def setupSWClusters(inputCells,
                                                       nThetaFinal=finT, nPhiFinal=finP,
                                                       energyThreshold=clusteringThreshold,
                                                       energySharingCorrection=False,
+                                                      recentrePositionWindow=recentrePositionWindow,
                                                       createClusterCellCollection=cfg.doCreateClusterCellCollection,
                                                       OutputLevel=INFO
                                                       )
@@ -777,6 +779,10 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
     addShapeParameters = True
     ecalBarrelThetaWeights = [-1, 3.0, 3.0, 3.0, 4.25, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]  # to be recalculated for V03, separately for topo and calo clusters...
     # ecalBarrelThetaWeights = [-1]*11
+
+    # re-centre in theta the position window of the sliding-window clusters of the ECAL barrel on the tower of their
+    # barycentre (recentrePositionWindow of CreateCaloClustersSlidingWindowFCCee): smaller S-curve of the cluster theta
+    recentrePositionWindow = True
 
     # run photon ID algorithm
     # not run by default in production, but to be turned on here for the purpose of testing that the code is not broken
@@ -1936,7 +1942,8 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
                         addPi0RecoTool,
                         runPhotonIDTool,
                         runTRAPPISTTool,
-                        TopAlg, outputSaveClusters, cfg)
+                        TopAlg, outputSaveClusters, cfg,
+                        recentrePositionWindow=recentrePositionWindow)
 
         # SW ECAL endcap clusters
         EMECCaloClusterInputs = {"ECAL_Endcap": ecalEndcapPositionedCellsName}
@@ -1966,7 +1973,8 @@ def run_digi_reco(path_to_detector, detectors_to_use, wire_tracker):
                             addPi0RecoTool,
                             runPhotonIDTool,
                             runTRAPPISTTool,
-                            TopAlg, outputSaveClusters, cfg)
+                            TopAlg, outputSaveClusters, cfg,
+                            recentrePositionWindow=recentrePositionWindow)
 
             EMECCaloClusterInputsWithNoise = {"ECAL_Endcap": ecalEndcapPositionedCellsName + "WithNoise" if filterNoiseThreshold < 0 else ecalEndcapPositionedCellsName + "WithNoiseFiltered"}
             setupSWClusters(EMECCaloClusterInputsWithNoise,
